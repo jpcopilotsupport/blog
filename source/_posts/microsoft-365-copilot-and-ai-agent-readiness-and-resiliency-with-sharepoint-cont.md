@@ -263,7 +263,7 @@ Microsoft 365 Backup を拡張し、**Teams Channel Backup** をプライベー�
 
 保護されたチームに作成した新しいチャネルは自動的に保護されます。管理作業を減らし、誤削除や意図しない変更から安心して復旧できるようにします。なお、完全削除の保護・復旧には、まだ対応していません。
 
-プレビューに興味がある場合は、[こちらから登録](https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&FormId=v4j5cvGGr0GRqy180BHbR_mCQfArPllNo4NRhexFZxRUMlZYVFJaR01aQlhMUVJXTExVMkxWV0RFSi4u)できます。
+プレビューに興味がある場合は、[こちらから登録](https://aka.ms/AgentandContentGovernancePreviews)できます。
 
 ![](image-16.gif)
 
