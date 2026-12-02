@@ -70,7 +70,7 @@ SharePoint Embedded のコンテンツは、Microsoft 365 Copilot に自動的�
 
 SharePoint Embedded は従量課金制で、Azure サブスクリプションを通じて課金されます。[現在の課金メーター](https://learn.microsoft.com/sharepoint/dev/embedded/reference/billing-meters?WT.mc_id=MTC-blogC-202611)には、アクティブ ストレージ、アーカイブ済みストレージ、アプリが開始した Microsoft Graph トランザクション、エグレスが含まれます。ストレージの計測対象は、表示されるファイルだけではありません。メタデータ、バージョン、ごみ箱のコンテンツ、削除済みコンテナーのコレクション内のコンテンツも、使用量に算入される場合があります。
 
-本番用コンテナー タイプは、[2 つの課金責任モデル](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model#billing-models?WT.mc_id=MTC-blogC-202611)に対応しています。[**標準課金**](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model#standard-billing?WT.mc_id=MTC-blogC-202611)では、開発者またはアプリを所有するテナントが支払います。[**パススルー課金**](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model#pass-through-billing?WT.mc_id=MTC-blogC-202611)では、各利用側テナントが自身の使用分を支払います。課金モデルはコンテナー タイプの作成時に選択し、後から切り替えることはできません。変更するには、新しいコンテナー タイプが必要です。
+本番用コンテナー タイプは、[2 つの課金責任モデル](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model?WT.mc_id=MTC-blogC-202611#billing-models)に対応しています。[**標準課金**](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model?WT.mc_id=MTC-blogC-202611#standard-billing)では、開発者またはアプリを所有するテナントが支払います。[**パススルー課金**](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model?WT.mc_id=MTC-blogC-202611#pass-through-billing)では、各利用側テナントが自身の使用分を支払います。課金モデルはコンテナー タイプの作成時に選択し、後から切り替えることはできません。変更するには、新しいコンテナー タイプが必要です。
 
 プラットフォームを比較する際は、ワークロード全体をモデル化することが重要です。予想されるファイルの増加、バージョン管理、保持、Graph の呼び出し量、ダウンロード、ライフサイクルの状態、運用管理に加え、Microsoft 365 の共同作業とコンプライアンスのサービスを別の場所で再現するための開発コストも考慮します。
 
