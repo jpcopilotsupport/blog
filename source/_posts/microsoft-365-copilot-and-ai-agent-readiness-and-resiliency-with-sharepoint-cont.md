@@ -1,13 +1,14 @@
 ---
 title: "SharePoint のコンテンツ ガバナンスで Microsoft 365 Copilot と AI エージェントの導入準備と復元力を強化"
 date: 2026-11-25 11:04
+lastupdate: 2026-12-03
 tags:
   - General
 editorial:
   authors:
     - tyamauch1
   type: translation
-  version: "2.0.0"
+  version: "3.0.0"
   source_url: https://techcommunity.microsoft.com/blog/spblog/microsoft-365-copilot-and-ai-agent-readiness-and-resiliency-with-sharepoint-cont/4573034
 ---
 ※ この記事は、[Microsoft 365 Copilot and AI Agent readiness and resiliency with SharePoint Content Governance](https://techcommunity.microsoft.com/blog/spblog/microsoft-365-copilot-and-ai-agent-readiness-and-resiliency-with-sharepoint-cont/4573034) の抄訳です。最新の情報はリンク先をご確認ください。この記事は Microsoft 365 Copilot および GitHub Copilot を使用して抄訳版の作成が行われています。
@@ -55,7 +56,7 @@ SharePoint Advanced Management (SAM) が支える Copilot ネイティブのガ�
 
 Microsoft 365 のコンテンツ基盤として、SharePoint は Teams、OneDrive、Loop、Copilot などを支えています。利用者、アプリ、そして AI エージェントにまたがる権限、ライフサイクル、復元力、関連性を扱う、コンテンツ ガバナンスの中心に位置しています。
 
-SharePoint Admin Agent は、権限と過剰な共有の管理、ストレージ、ライフサイクル、Multi-Geo、カタログの強力なスキルを、シンプルな 1 つの会話型の体験にまとめます。今回、管理エージェントのさまざまな機能強化を発表します。
+SharePoint Admin Agent は、権限と過剰な共有の管理、ストレージ、ライフサイクル、Multi-Geo、カタログの強力なスキルを、シンプルな 1 つの会話型の体験にまとめます。Copilot Home からも SharePoint Admin Agent を利用できます。Agents タブまたは Plugins タブで「**SharePoint Admin**」を検索して追加するだけです。今回、管理エージェントのさまざまな機能強化を発表します。
 
 ![](image-01.gif)
 
@@ -233,7 +234,7 @@ Microsoft 365 Conference 2026 では、[Catalog Management](https://aka.ms/Catal
 
 #### 1. Agent Rewind - プライベート プレビュー
 
-セキュリティの基本は、「侵害を前提とする」ことです。同様に、AI エージェントの時代の第一原則は、「エージェントが意図しない動作をすることを前提とする」ことです。エージェントが想定外の動作をして、Microsoft 365 テナント内の大量のリソースを削除したり、読み取り専用にしたりした場合、どうすればよいでしょうか。そこで役立つのが Agent Rewind です。
+**セキュリティの基本は、「侵害を前提とする」こと**です。同様に、AI エージェントの時代の第一原則は、**「エージェントが意図しない動作をすることを前提とする」**ことです。エージェントが想定外の動作をして、Microsoft 365 テナント内の大量のリソースを削除したり、アクセスを制限したりした場合、どうすればよいでしょうか。そこで役立つのが Agent Rewind です。
 
 今回、意図しない操作を巻き戻せる、AI エージェント時代に必要な重要な復元機能、Agent Rewind のプライベート プレビューを発表します。Microsoft 365 リソースを「巻き戻す」先の時点を選択すると、Agent Rewind がその正常な状態に戻します。適切な時点を提案することもできます。
 
@@ -296,8 +297,6 @@ Microsoft 365 Backup を拡張し、**Teams Channel Backup** をプライベー�
 ## SharePoint、OneDrive、Teams のセキュリティとコンプライアンス機能
 
 #### 1. SharePoint と OneDrive の App Intelligence - 2026 年 12 月に一般提供
-
-※ 訳者注: 翻訳時点の原文では、この見出しに「2026 年 12 月に一般提供」、本文に「本日、世界中で一般提供」と記載されています。提供時期の表記が一致していないため、詳細と最新の情報は[原文](https://techcommunity.microsoft.com/blog/spblog/microsoft-365-copilot-and-ai-agent-readiness-and-resiliency-with-sharepoint-cont/4573034)をご確認ください。
 
 AI ネイティブのアプリが増えると、「どのアプリがコンテンツにアクセスでき、そのアクセスは適切なのか」というシンプルな問いに、管理者は明確な答えを必要とします。これに対応する機能を提供します。
 
@@ -393,7 +392,7 @@ What-if 分析では、バージョン削除機能がどのバージョンを削
 
 [Microsoft 365 Multi-Geo](https://aka.ms/M365MultiGeo) では、既存の 1 つの Microsoft 365 テナントを、複数の地理的な地域に拡張できます。Multi-Geo テナントには、データを保存する既定の地域と、1 つ以上のサテライト地域があります。
 
-Microsoft が新しい国にデータセンターを開設すると、既定の地域を新しい場所に移したいと考えるお客様もいます。たとえば、データをドイツ国内に保存するため、既定の地域をヨーロッパのマクロ地域からドイツのローカル地域へ移す場合です。
+合併・買収や、新しい地域への事業の軸足の移行といった業務上のニーズから、Multi-Geo テナント内の既定の地域を別の地域に変更する必要が生じる場合があります。Microsoft が新しい国にデータセンターを開設すると、既定の地域を新しい場所に移したいと考えるお客様もいます。たとえば、データをドイツ国内に保存するため、既定の地域をヨーロッパのマクロ地域からドイツのローカル地域へ移す場合です。
 
 今回、SharePoint と OneDrive のプライマリ地域を、ヨーロッパやアジア太平洋のような広い地域から、それぞれドイツや韓国のような特定のローカル地域に変更できるようにします。この機能は、現在パブリック プレビューです。
 
