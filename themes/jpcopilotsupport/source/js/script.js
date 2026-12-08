@@ -51,19 +51,21 @@
         return;
       }
     } else {
-      var html = [
-        '<div id="' + id + '" class="article-share-box">',
-          '<input class="article-share-input" value="' + url + '">',
-          '<div class="article-share-links">',
-            '<a href="https://twitter.com/intent/tweet?url=' + encodedUrl + '" class="article-share-twitter" target="_blank" title="Twitter"></a>',
-            '<a href="https://www.facebook.com/sharer.php?u=' + encodedUrl + '" class="article-share-facebook" target="_blank" title="Facebook"></a>',
-            //'<a href="http://pinterest.com/pin/create/button/?url=' + encodedUrl + '" class="article-share-pinterest" target="_blank" title="Pinterest"></a>',
-            //'<a href="https://plus.google.com/share?url=' + encodedUrl + '" class="article-share-google" target="_blank" title="Google+"></a>',
-          '</div>',
-        '</div>'
-      ].join('');
-
-      var box = $(html);
+      var box = $('<div>', {id: id, 'class': 'article-share-box'});
+      $('<input>', {'class': 'article-share-input'}).val(url).appendTo(box);
+      var links = $('<div>', {'class': 'article-share-links'}).appendTo(box);
+      $('<a>', {
+        href: 'https://twitter.com/intent/tweet?url=' + encodedUrl,
+        'class': 'article-share-twitter',
+        target: '_blank',
+        title: 'Twitter'
+      }).appendTo(links);
+      $('<a>', {
+        href: 'https://www.facebook.com/sharer.php?u=' + encodedUrl,
+        'class': 'article-share-facebook',
+        target: '_blank',
+        title: 'Facebook'
+      }).appendTo(links);
 
       $('body').append(box);
     }
@@ -92,9 +94,9 @@
 
       var alt = this.alt;
 
-      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
+      if (alt) $(this).after($('<span>', {'class': 'caption'}).text(alt));
 
-      $(this).wrap('<a href="' + this.src + '" title="' + alt + '" class="fancybox"></a>');
+      $(this).wrap($('<a>', {href: this.src, title: alt, 'class': 'fancybox'}));
     });
 
     $(this).find('.fancybox').each(function(){

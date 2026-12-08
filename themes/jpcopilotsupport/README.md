@@ -78,6 +78,10 @@ those URLs as well if the site root changes.
 - Japanese and English UI translations are retained in `languages\ja.yml` and
   `languages\default.yml` (the English fallback), respectively.
 - Google Analytics and Gaug.es Analytics are not integrated or enabled.
+- Share boxes and image captions use DOM setters rather than interpolated HTML.
+  Image alt text is displayed literally, including any HTML-like text.
+- Automatic index excerpts use Hexo's `strip_html` helper and retain the
+  400-character limit. Explicit article excerpts keep their authored HTML.
 
 ## Upstream attribution and license
 

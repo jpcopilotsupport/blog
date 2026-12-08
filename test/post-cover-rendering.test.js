@@ -6,6 +6,58 @@ const path = require('node:path');
 const test = require('node:test');
 const yaml = require('js-yaml');
 const Hexo = require('hexo');
+const { execFileSync } = require('node:child_process');
+const { JSDOM } = require('jsdom');
+
+test('renders bounded index excerpts with entities and incomplete quoted tags', () => {
+  const root = path.resolve(__dirname, '..');
+  const template = path.join(root, 'themes', 'jpcopilotsupport', 'layout', '_partial', 'article.ejs');
+  const script = `
+    const fs = require('node:fs');
+    const ejs = require('ejs');
+    const { stripHTML } = require('hexo-util');
+    const template = fs.readFileSync(process.argv[1], 'utf8');
+    const fixtures = [
+      { content: '<p>Heading <strong>bold</strong> &amp; &lt;literal&gt;</p>' },
+      { content: '<p>' + 'a'.repeat(450) + '</p>' },
+      { content: 'Start <"' + '"'.repeat(10000) },
+      { content: "Start <'" + "'".repeat(10000) },
+      { content: 'Not the excerpt', excerpt: '<em>Explicit excerpt</em>' }
+    ];
+    const html = fixtures.map(fixture => ejs.render(template, {
+      post: { layout: 'post', slug: 'fixture', permalink: 'https://example.com/fixture/',
+        _id: 'fixture', ...fixture },
+      index: true, theme: { excerpt_link: 'Read more' }, config: {},
+      strip_html: stripHTML, partial: () => '', url_for: value => value, __: value => value
+    }));
+    process.stdout.write(JSON.stringify(html));
+  `;
+  const output = execFileSync(process.execPath, ['-e', script, template], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 5000
+  });
+  const expected = [
+    'Heading bold & <literal>...',
+    'a'.repeat(400) + '...',
+    'Start ...',
+    'Start ...',
+    'Explicit excerpt'
+  ];
+  for (const [index, html] of JSON.parse(output).entries()) {
+    const dom = new JSDOM(html);
+    try {
+      const entry = dom.window.document.querySelector('.article-entry');
+      assert.equal(entry.querySelectorAll('.article-more-link').length, 1);
+      entry.querySelector('.article-more-link').remove();
+      assert.equal(entry.textContent.trim(), expected[index]);
+      assert.equal(entry.querySelectorAll('em').length, index === 4 ? 1 : 0);
+      assert.equal(entry.querySelectorAll('strong, literal').length, 0);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
 
 test('renders optional covers above titles with resolved URLs and escaped attributes', async () => {
   const root = path.resolve(__dirname, '..');
