@@ -28,7 +28,7 @@
           </p>
         <% } %>
       <% } else if (index) { %>
-        <%- post.content.replace(/<(".*?"|'.*?'|[^'"])*?>/g, "").substr(0, 400) + "..."%>
+        <%- strip_html(post.content).slice(0, 400) + "..." %>
         <p class="article-more-link">
           <a href="<%- url_for(post.path) %>#more"><%= theme.excerpt_link %></a>
         </p>
