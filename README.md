@@ -101,6 +101,11 @@ range in workflows or Node.js installed on contributor PCs. Keep those
 runtimes patched separately and plan the next major migration before Node.js
 26 reaches its scheduled end of life on April 30, 2029.
 
+Temporary npm overrides update the `jsdom` and `htmlparser2` dependency trees
+to address the `parse5` and `domutils` alerts. These are major-version changes
+outside the upstream packages' declared ranges. Keep the compatibility tests
+and remove the overrides when supported upstream releases resolve both alerts.
+
 ## Launch and sitemap
 
 The Atom feed includes full article HTML and a summary. The

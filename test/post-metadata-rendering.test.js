@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const { createRequire } = require('node:module');
 const yaml = require('js-yaml');
 const Hexo = require('hexo');
 const vm = require('node:vm');
@@ -100,6 +101,32 @@ for (const noindex of [true, false]) {
   test(`renders public attribution without editorial metadata with noindex=${noindex}`,
     () => verifyRendering(noindex));
 }
+
+test('Hexo utilities retain heading parsing with the updated HTML parser', () => {
+  for (const pkg of ['hexo-generator-sitemap', 'hexo-renderer-marked', 'hexo']) {
+    const resolveFromPackage = createRequire(require.resolve(`${pkg}/package.json`));
+    const { tocObj } = resolveFromPackage('hexo-util');
+    assert.deepEqual(tocObj('<h2 id="intro">Hello <em>world</em></h2>'), [
+      { text: 'Hello world', id: 'intro', level: 2 }
+    ], pkg);
+  }
+});
+
+test('Markdown DOMPurify still sanitizes HTML with the updated jsdom', async () => {
+  const hexo = new Hexo(path.resolve(__dirname, '..'), { silent: true });
+  try {
+    await hexo.init();
+    hexo.config.marked.dompurify = true;
+    const html = await hexo.render.render({
+      text: '<p onclick="bad()">Hello <em>world</em></p><script>bad()</script>',
+      engine: 'md'
+    });
+    assert.match(html, /<p>Hello <em>world<\/em><\/p>/);
+    assert.doesNotMatch(html, /onclick|<script/);
+  } finally {
+    await hexo.exit();
+  }
+});
 
 test('Atom HTML compatibility preserves CDATA, existing types and non-Atom feeds', async () => {
   const xml = '<feed><entry><content><![CDATA[<content>example</content>]]></content>' +
