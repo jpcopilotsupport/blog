@@ -1,18 +1,19 @@
 ---
 title: "説明を繰り返さずに仕事を続ける: Work IQ のメモリとコンテキスト"
 date: 2026-11-25 10:37
+lastupdate: 2026-12-25
 tags:
   - Work IQ
 editorial:
   authors:
     - tyamauch1
   type: translation
-  version: "2.0.0"
+  version: "4.0.0"
   source_url: https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/the-end-of-starting-over-how-work-iq-helps-copilot-understand-you-and-your-work/4571169
 ---
 ※ この記事は、[The End of Starting Over: How Work IQ helps Copilot understand you and your work](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/the-end-of-starting-over-how-work-iq-helps-copilot-understand-you-and-your-work/4571169) の抄訳です。最新の情報はリンク先をご確認ください。この記事は Microsoft 365 Copilot および GitHub Copilot を使用して抄訳版の作成が行われています。
 
-AI に役割や好み、仕事の背景を毎回説明する負担を減らすため、Microsoft Ignite 2026 では Work IQ のメモリとコンテキストの進化が紹介されました。
+単なるプロンプトへの応答を超えて、より効果的なパートナーへ進化する AI。Microsoft Ignite 2026 では、AI に役割や好み、仕事の背景を毎回説明する負担を減らすため、Work IQ のメモリとコンテキストの進化が紹介されました。
 
 Work IQ は、Copilot とエージェントを支えるインテリジェンス レイヤーです。Microsoft 365 のメール、会議、チャット、ファイルと、Dynamics 365、Power Apps、コネクタ経由の業務データを組み合わせます。原文では、19.5 エクサバイトの Microsoft 365 データ、OneDrive と SharePoint の 3 兆ファイル、毎分約 35,000 件のグラウンディングされたクエリという規模が示されています。
 
@@ -39,7 +40,7 @@ Work IQ は、Copilot とエージェントを支えるインテリジェンス 
 - **Microsoft 365 アプリを横断するメモリ** (一般提供に向けて展開中): Word、Excel、PowerPoint、Workspaces、Pages、Outlook、Teams での文体や書式などの好みを学習し、アプリをまたいだパーソナライズに活用します。
 - **メモリの引用** (一般提供済み): 回答の [Sources] から [Personalization] タブを開くと、回答に使われたカスタム指示、保存済みメモリ、会話から学習したメモリ、過去のチャットを確認できます。引用先のチャットに戻ったり、保存済みメモリを確認・削除したりできます。引用はメモリが回答に実質的な影響を与えた場合だけ表示され、メモリ設定に従います。
 - **メールの文体** (一般提供に向けて展開中): 文体、メッセージの構成、相手や状況による書き分けを学習し、利用者らしいメールの下書き作成を支援します。
-- **MCP ツール経由のメモリ** (一般提供に向けて展開中): 承認されたエージェントが Work IQ MCP 経由でメモリ プロファイルを読み取れます。提供開始時の対象は、カスタム指示、保存済みメモリ、Copilot のチャット履歴から得られたメモリです。
+- **MCP ツール経由のメモリ** (2026 年 12 月までパブリック プレビュー、2027 年 1 月に一般提供へ展開): 承認されたエージェントが Work IQ MCP 経由でメモリ プロファイルを読み取れます。提供開始時の対象は、カスタム指示、保存済みメモリ、Copilot のチャット履歴から得られたメモリです。
 
 ![回答のパーソナライズに使われた過去のチャットを示す引用カード](past-chat-citation.png)
 
@@ -66,4 +67,4 @@ Work IQ は、Copilot とエージェントを支えるインテリジェンス 
 
 詳しくは、[Ignite で発表された Work IQ の新機能](https://techcommunity.microsoft.com/blog/microsoft_365blog/whats-new-in-work-iq-at-ignite-2026-agents-that-get-work-done/4572219)と、[人物・組織コンテキストの関連記事](https://aka.ms/orgcontext/igniteblog)をご覧ください。
 
-今後はメモリを Copilot アプリ以外にも広げ、コンテキストでさらに多くの業務情報をつなぐ方針です。スキルとともに、仕事を最初から説明し直す負担を減らす基盤となります。
+今後はメモリを Copilot アプリ以外にも広げ、コンテキストでさらに多くの業務情報をつなぐ方針です。スキルとともに、利用者にとって重要なことを基に構築し、目の前のタスクに根拠を置きながら、仕事を最初から説明し直す負担を減らす基盤となります。
