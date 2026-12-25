@@ -84,7 +84,7 @@ POST https://graph.microsoft.com/v1.0/drives/{drive-id}/items/{item-id}/invite
 
 - 権限は追加型です。継承された Reader アクセスを持つユーザーが 1 つの文書への編集アクセスを受け取る場合があります。後で権限を削除しても、継承されたコンテナー ロールは削除されません。
 - 閲覧アクセスには roles read、編集アクセスには roles write を使用し、sendInvitation を false に設定します。アプリが通知体験を所有します。
-- [アイテムを共有しても](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#understand-container-permissions?WT.mc_id=MTC-blogD-202612)、コンテナーまたはコンテナー内のほかのアイテムへのアクセスは付与されません。
+- [アイテムを共有しても](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogD-202612#understand-container-permissions)、コンテナーまたはコンテナー内のほかのアイテムへのアクセスは付与されません。
 - 追加のアクセス許可はコンテナーのルート フォルダーには適用できません。すべてのコンテンツへのアクセスが必要な場合は、コンテナー ロールに追加してください。
 - アプリ専用リクエストでは既存のユーザーとゲストを招待できますが、新しいゲストを招待することはできません。
 - 追加のアクセス許可は、元々追加されたアイテムだけで削除できます。削除後もユーザーのアクセスが残っている場合は、継承されたコンテナー ロール、グループ メンバーシップ、親フォルダーの権限を確認してください。
@@ -114,7 +114,7 @@ POST https://graph.microsoft.com/v1.0/drives/{drive-id}/items/{item-id}/invite
 
 [2 つの設定](https://learn.microsoft.com/sharepoint/dev/embedded/build/share-files-manage-permissions?WT.mc_id=MTC-blogD-202612)によって、特定のユーザーが招待またはリンクを作成できるかが決まります。
 
-最初の設定は、ISV がコンテナー タイプに設定します。既定である open モデルでは、編集アクセス許可を持つコンテナー メンバーとゲストがファイルに新しいアクセス許可を追加できます。[isSharingRestricted](https://learn.microsoft.com/sharepoint/dev/embedded/build/create-container-type#configure-container-type-behavior?WT.mc_id=MTC-blogD-202612) を有効にした restrictive モデルでは、Owner と Manager だけが新しいアクセス許可を追加できます。規制対象コンテンツでは、ISV に restrictive モデルが有効かを確認し、現在のユーザーのロールで共有できない場合はアプリの UI で共有操作を非表示にします。
+最初の設定は、ISV がコンテナー タイプに設定します。既定である open モデルでは、編集アクセス許可を持つコンテナー メンバーとゲストがファイルに新しいアクセス許可を追加できます。[isSharingRestricted](https://learn.microsoft.com/sharepoint/dev/embedded/build/create-container-type?WT.mc_id=MTC-blogD-202612#configure-container-type-behavior) を有効にした restrictive モデルでは、Owner と Manager だけが新しいアクセス許可を追加できます。規制対象コンテンツでは、ISV に restrictive モデルが有効かを確認し、現在のユーザーのロールで共有できない場合はアプリの UI で共有操作を非表示にします。
 
 2 つ目の設定は利用テナントで行います。既定では、SharePoint Embedded アプリケーションの共有は利用テナントの共有設定に従います。テナントでゲスト共有を無効にすると、アプリはゲストをコンテナー ロールに追加したり、追加権限を付与したりできません。利用テナントの SharePoint Embedded 管理者は[アプリケーションごとに上書き](https://learn.microsoft.com/sharepoint/dev/embedded/reference/powershell?WT.mc_id=MTC-blogD-202612)できます。
 
@@ -143,7 +143,7 @@ Set-SPOApplication -OwningApplicationId <id> -OverrideTenantSharingCapability $t
 | 公開サイトから送信される請求や申請 | リクエスト検証後、アプリ専用バックエンドがコンテナーへ書き込む、ユーザー メンバーシップなし | 提出者には常設のアクセスを持たせず、バックエンド資格情報はサーバー側に保持できる |
 | 取締役会または役員向け資料 | Reader グループのコンテナー、コンテナーに秘密度ラベルとダウンロード ブロックを設定 | コンテナー レベルで閲覧専用、ラベル付き、ダウンロード ブロック |
 
-詳細については、[ファイルの共有とアクセス許可の管理](https://learn.microsoft.com/sharepoint/dev/embedded/build/share-files-manage-permissions?WT.mc_id=MTC-blogD-202612)、[コンテナー権限について](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#understand-container-permissions?WT.mc_id=MTC-blogD-202612)を参照してください。
+詳細については、[ファイルの共有とアクセス許可の管理](https://learn.microsoft.com/sharepoint/dev/embedded/build/share-files-manage-permissions?WT.mc_id=MTC-blogD-202612)、[コンテナー権限について](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogD-202612#understand-container-permissions)を参照してください。
 
 ### 利用テナントが保持するガバナンス制御
 

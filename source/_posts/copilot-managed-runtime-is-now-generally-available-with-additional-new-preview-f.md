@@ -1,14 +1,13 @@
 ---
 title: "Copilot Managed Runtime が一般提供に: 新たなプレビュー機能も追加"
 date: 2026-11-19 13:52
-lastupdate: 2026-12-25
 tags:
   - Copilot Development
 editorial:
   authors:
     - tyamauch1
   type: translation
-  version: "2.0.0"
+  version: "1.0.0"
   source_url: https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846
 ---
 ※ この記事は、[Copilot Managed Runtime is now generally available, with additional new preview features](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) の抄訳です。最新の情報はリンク先をご確認ください。この記事は Microsoft 365 Copilot および GitHub Copilot を使用して抄訳版の作成が行われています。

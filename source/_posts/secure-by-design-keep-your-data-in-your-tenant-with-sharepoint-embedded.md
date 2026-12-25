@@ -71,7 +71,7 @@ CISO にとって、[課金モデル](https://learn.microsoft.com/sharepoint/dev
 
 ### セキュリティに影響する動作
 
-作成後、[isSharingRestricted](https://learn.microsoft.com/sharepoint/dev/embedded/plan/container-types-containers#container-type-configuration?WT.mc_id=MTC-blogB-202612) (共有可能なユーザー)、isDiscoverabilityEnabled、urlTemplate など、Microsoft Graph を通じて更新できるコンテナー タイプの設定があります。[設定の変更は、すべての利用テナントに反映されるまで最大 24 時間かかります](https://learn.microsoft.com/graph/api/filestoragecontainertype-update?view=graph-rest-1.0&tabs=http?WT.mc_id=MTC-blogB-202612)。また、利用テナントで上書きされた設定は更新されません。この最後の点は重要です。ISV が既定値を設定しても、顧客側の上書き設定が優先されます。
+作成後、[isSharingRestricted](https://learn.microsoft.com/sharepoint/dev/embedded/plan/container-types-containers?WT.mc_id=MTC-blogB-202612#container-type-configuration) (共有可能なユーザー)、isDiscoverabilityEnabled、urlTemplate など、Microsoft Graph を通じて更新できるコンテナー タイプの設定があります。[設定の変更は、すべての利用テナントに反映されるまで最大 24 時間かかります](https://learn.microsoft.com/graph/api/filestoragecontainertype-update?view=graph-rest-1.0&tabs=http&WT.mc_id=MTC-blogB-202612)。また、利用テナントで上書きされた設定は更新されません。この最後の点は重要です。ISV が既定値を設定しても、顧客側の上書き設定が優先されます。
 
 ## ISV アプリがテナントに入り込む仕組み: 同意、登録、課金
 

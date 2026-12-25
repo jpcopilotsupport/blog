@@ -58,7 +58,7 @@ Microsoft Entra でのマルチテナント アプリの同意については、
 
 ### リクエストの階層的なアクセス モデル
 
-SharePoint Embedded は Microsoft Entra ID 認証の上に[2 つのアクセス許可レイヤー](https://learn.microsoft.com/sharepoint/dev/embedded/plan/authentication-permissions#permission-layers?WT.mc_id=MTC-blogC-202612)を使用します。両方のレイヤーが必要です。Microsoft Graph アクセス許可は、アプリが SharePoint Embedded エンドポイントを呼び出すことを許可します。登録で設定するコンテナー タイプ アプリケーション アクセス許可は、アプリが特定のコンテナー タイプのコンテナーにアクセスすることを許可します。Graph の同意だけでは、コンテナーへのアクセスは許可されません。
+SharePoint Embedded は Microsoft Entra ID 認証の上に[2 つのアクセス許可レイヤー](https://learn.microsoft.com/sharepoint/dev/embedded/plan/authentication-permissions?WT.mc_id=MTC-blogC-202612#permission-layers)を使用します。両方のレイヤーが必要です。Microsoft Graph アクセス許可は、アプリが SharePoint Embedded エンドポイントを呼び出すことを許可します。登録で設定するコンテナー タイプ アプリケーション アクセス許可は、アプリが特定のコンテナー タイプのコンテナーにアクセスすることを許可します。Graph の同意だけでは、コンテナーへのアクセスは許可されません。
 
 ![PermissionsLayer image](PermissionsLayer.webp)
 
@@ -68,7 +68,7 @@ SharePoint Embedded は Microsoft Entra ID 認証の上に[2 つのアクセス�
 
 ### 委任アクセスとアプリ専用アクセス
 
-Microsoft は、セキュリティ、説明責任、監査可能性、および利用者のコンテナー メンバーシップとの整合性を高めるため、[可能な限り委任アクセスを推奨](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#prefer-delegated-access-when-possible?WT.mc_id=MTC-blogC-202612)しています。
+Microsoft は、セキュリティ、説明責任、監査可能性、および利用者のコンテナー メンバーシップとの整合性を高めるため、[可能な限り委任アクセスを推奨](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogC-202612#prefer-delegated-access-when-possible)しています。
 
 | 項目 | 委任 (ユーザーに代わって) | アプリ専用 (ユーザーなし) |
 |---|---|---|
@@ -79,9 +79,9 @@ Microsoft は、セキュリティ、説明責任、監査可能性、および�
 | **監査の帰属** | サインイン ユーザーに操作を帰属 | アプリケーションに操作を帰属 |
 | **推奨される用途** | 対話型の利用者エクスペリエンス (既定) | バックグラウンド サービス、移行、処理パイプライン |
 
-また、[機密クライアント アプリケーションを推奨](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#prefer-delegated-access-when-possible?WT.mc_id=MTC-blogC-202612)しています。パブリック クライアントは利用者にユーザー トークンを公開し、アプリの制御外で操作を行えるためです。コンテナーの作成には機密クライアントが必要で、パブリック クライアントでは失敗します。
+また、[機密クライアント アプリケーションを推奨](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogC-202612#prefer-delegated-access-when-possible)しています。パブリック クライアントは利用者にユーザー トークンを公開し、アプリの制御外で操作を行えるためです。コンテナーの作成には機密クライアントが必要で、パブリック クライアントでは失敗します。
 
-SharePoint Embedded は、組織ですでに使用している [Microsoft Entra ID 管理機能](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#configure-the-microsoft-entra-id-app?WT.mc_id=MTC-blogC-202612)を基盤とします。委任ユーザー アクセスでは、Microsoft Entra ID を通じてユーザーを認証します。Microsoft Entra B2B を通じて表される外部ユーザーも対象です。条件付きアクセス、MFA 要件、外部コラボレーション ポリシーなど、組織に適用される ID ポリシーは、アプリケーションと SharePoint Embedded の承認レイヤーが認証された利用者のアクセス範囲を判断する前に、認証を制御できます。SharePoint Embedded 内では、委任された有効なアクセスが、アプリケーションのアクセス許可とコンテナー上の利用者のアクセス許可によってさらに制限されます。
+SharePoint Embedded は、組織ですでに使用している [Microsoft Entra ID 管理機能](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogC-202612#configure-the-microsoft-entra-id-app)を基盤とします。委任ユーザー アクセスでは、Microsoft Entra ID を通じてユーザーを認証します。Microsoft Entra B2B を通じて表される外部ユーザーも対象です。条件付きアクセス、MFA 要件、外部コラボレーション ポリシーなど、組織に適用される ID ポリシーは、アプリケーションと SharePoint Embedded の承認レイヤーが認証された利用者のアクセス範囲を判断する前に、認証を制御できます。SharePoint Embedded 内では、委任された有効なアクセスが、アプリケーションのアクセス許可とコンテナー上の利用者のアクセス許可によってさらに制限されます。
 
 アプリ専用アクセスは異なります。バックグラウンド サービスはサインイン ユーザーではなくアプリケーションの ID を使用して認証するため、ユーザーを対象とする MFA 要件や条件付きアクセス要件は、同じ方法では適用されません。組織は、ワークロード ID に対する Microsoft Entra の制御などを通じて、アプリケーション ID を個別に管理できます。
 
@@ -89,7 +89,7 @@ SharePoint Embedded は、組織ですでに使用している [Microsoft Entra 
 
 ### コンテナー タイプ アプリケーション アクセス許可
 
-登録では、委任呼び出しとアプリ専用呼び出しについて、各アプリケーションに[次のアクセス許可セット](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#grant-container-type-application-permissions?WT.mc_id=MTC-blogC-202612)を個別に付与します。
+登録では、委任呼び出しとアプリ専用呼び出しについて、各アプリケーションに[次のアクセス許可セット](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogC-202612#grant-container-type-application-permissions)を個別に付与します。
 
 | アクセス許可 | 許可される操作 |
 |---|---|

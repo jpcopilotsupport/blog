@@ -34,7 +34,7 @@ AI は急速に進化しており、最適なモデルは常に変化します�
 - 管理者は Microsoft 365 管理センターでアクセスと課金を構成できます。
 - 提供状況は地域や組織によって異なる場合があります。
 
-データ処理と管理者制御の詳細については、[Mistral AI モデルへの接続](https://learn.microsoft.com/copilot/implement/spacexsi-subprocessor)および [Microsoft Online Services におけるサブプロセッサとしての SpaceXSI](https://learn.microsoft.com/copilot/implement/spacexsi-subprocessor)を参照してください。Microsoft の AI モデルへのアプローチについては、[Microsoft Online Services の AI 機能とモデルについて](https://learn.microsoft.com/copilot/plan/ai-models-overview)を参照してください。
+データ処理と管理者制御の詳細については、[Mistral AI モデルへの接続](https://learn.microsoft.com/copilot/implement/connect-mistral-ai-models)および [Microsoft Online Services におけるサブプロセッサとしての SpaceXSI](https://learn.microsoft.com/copilot/implement/spacexsi-subprocessor)を参照してください。Microsoft の AI モデルへのアプローチについては、[Microsoft Online Services の AI 機能とモデルについて](https://learn.microsoft.com/copilot/plan/ai-models-overview)を参照してください。
 
 最新の展開情報は、[Microsoft Copilot Roadmap](https://www.microsoft.com/microsoft-365/roadmap)を参照してください。Mistral Large 4 の詳細は、[Mistral の発表](https://mistral.ai/news/mistral-large-4/)を参照してください。
 
