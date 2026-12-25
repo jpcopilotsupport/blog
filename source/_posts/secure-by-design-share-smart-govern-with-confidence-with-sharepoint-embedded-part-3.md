@@ -84,7 +84,7 @@ POST https://graph.microsoft.com/v1.0/drives/{drive-id}/items/{item-id}/invite
 
 - 権限は追加型です。継承された Reader アクセスを持つユーザーが 1 つの文書への編集アクセスを受け取る場合があります。後で権限を削除しても、継承されたコンテナー ロールは削除されません。
 - 閲覧アクセスには roles read、編集アクセスには roles write を使用し、sendInvitation を false に設定します。アプリが通知体験を所有します。
-- [アイテムを共有しても](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization#understand-container-permissions?WT.mc_id=MTC-blogD-202612)、コンテナーまたはコンテナー内のほかのアイテムへのアクセスは付与されません。
+- [アイテムを共有しても](https://learn.microsoft.com/sharepoint/dev/embedded/build/configure-authentication-authorization?WT.mc_id=MTC-blogD-202612#understand-container-permissions)、コンテナーまたはコンテナー内のほかのアイテムへのアクセスは付与されません。
 - 追加のアクセス許可はコンテナーのルート フォルダーには適用できません。すべてのコンテンツへのアクセスが必要な場合は、コンテナー ロールに追加してください。
 - アプリ専用リクエストでは既存のユーザーとゲストを招待できますが、新しいゲストを招待することはできません。
 - 追加のアクセス許可は、元々追加されたアイテムだけで削除できます。削除後もユーザーのアクセスが残っている場合は、継承されたコンテナー ロール、グループ メンバーシップ、親フォルダーの権限を確認してください。
