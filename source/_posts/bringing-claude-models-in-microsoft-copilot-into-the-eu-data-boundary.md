@@ -1,6 +1,7 @@
 ---
 title: "Microsoft Copilot の Claude モデルが EU Data Boundary の対象に"
 date: 2026-11-12 15:25
+lastupdate: 2026-12-25
 cover: cover.png
 tags:
   - Microsoft Copilot
@@ -8,10 +9,12 @@ editorial:
   authors:
     - tyamauch1
   type: translation
-  version: "1.0.0"
+  version: "2.0.0"
   source_url: https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/
 ---
 ※ この記事は、[Bringing Claude models in Microsoft Copilot into the EU Data Boundary](https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/) の抄訳です。最新の情報はリンク先をご確認ください。この記事は Microsoft 365 Copilot および GitHub Copilot を使用して抄訳版の作成が行われています。
+
+編集部注 (2026 年 12 月 9 日): Claude モデルは、Claude Opus 5.5 と Claude Sonnet 5.5 を皮切りに、Microsoft Copilot で EU 内にホストされるようになりました。対象となる EU および EFTA 組織は、サポートされる Claude モデルを、EU Data Boundary 内で処理される形で利用できます。管理者は Microsoft 365 管理センターで、Claude モデルのホスト先を選択するか、いつでもアクセスを制限できます。詳細は、[Claude models from Anthropic in Microsoft Online Services](https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor)を参照してください。
 
 本日、Microsoft Copilot で利用できる Anthropic の Claude モデルが EU Data Boundary の対象になることを発表します。これにより、ヨーロッパ各地の組織にとって、モデルの選択肢がさらに充実します。お客様は、Claude モデルへのアクセスと、これまで頼りにしてきた Microsoft の地域内でのデータ処理に関する確約のどちらかを選ぶ必要がなくなります。2026 年末までに、欧州連合 (EU) および欧州自由貿易連合 (EFTA) の組織は、Copilot Cowork (Cowork) を含む Copilot の各種機能で Claude モデルを利用する際に、データがすでに保存されている EU Data Boundary 内で処理を行えるようになります。
 
